@@ -25,7 +25,10 @@ html {
 }
 
 section[id] {
-  scroll-margin-top: calc(var(--nav-height) + 16px);
+  /* Align the section's top edge with the bottom of the fixed navbar.
+     Any extra gap here exposes the previous section's background (e.g. the
+     light `bg-paper` About section) as a bright strip under the navbar. */
+  scroll-margin-top: var(--nav-height);
 }
 
 body {
