@@ -76,6 +76,7 @@ export default function Navbar() {
   const handleQuote = () => goTo('#contact')
 
   return (
+    <>
     <header
       ref={navRef}
       className="fixed top-0 left-0 w-full z-[100] transition-all duration-500"
@@ -162,56 +163,62 @@ export default function Navbar() {
           />
         </button>
       </div>
+    </header>
 
-      {/* Mobile menu overlay */}
-      <div
-        id="mobile-nav"
-        className="lg:hidden fixed inset-0 bg-[#0A0A0A] transition-all duration-500"
-        style={{
-          opacity: open ? 1 : 0,
-          pointerEvents: open ? 'auto' : 'none',
-          transform: open ? 'translateY(0)' : 'translateY(-8px)',
-        }}
-        aria-hidden={!open}
-      >
-        <div className="container-shell h-full flex flex-col justify-between pt-28 pb-10">
-          <nav className="flex flex-col" aria-label="Mobile navigation">
-            {NAV_LINKS.map((link, i) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => { e.preventDefault(); goTo(link.href) }}
-                className="group flex items-baseline gap-5 py-5 border-b border-[#222] text-paper"
-              >
-                <span className="text-[11px] font-medium tracking-[0.2em] text-accent w-6">
-                  0{i + 1}
-                </span>
-                <span
-                  className="font-display font-bold uppercase tracking-[-0.01em] text-[clamp(28px,7vw,48px)] leading-none transition-colors duration-300 group-hover:text-accent"
-                  style={{ fontFamily: 'var(--font-display)' }}
-                >
-                  {link.label}
-                </span>
-              </a>
-            ))}
-          </nav>
-          <div className="pt-8">
-            <button
-              onClick={handleQuote}
-              className="w-full inline-flex items-center justify-center gap-3 text-[13px] font-bold tracking-[0.16em] uppercase text-ink bg-accent px-6 py-5 border border-accent transition-all duration-300 hover:bg-transparent hover:text-accent"
+    {/* Mobile menu overlay — deliberately a sibling of <header>, not a child:
+        the header's backdrop-filter creates a containing block for fixed
+        descendants, which trapped this overlay inside the navbar's 88px box so
+        its background only covered the navbar while the links spilled over the
+        page. z-[90] keeps it above page content but below the header. */}
+    <div
+      id="mobile-nav"
+      className="lg:hidden fixed inset-0 z-[90] bg-[#0A0A0A] transition-all duration-500"
+      style={{
+        opacity: open ? 1 : 0,
+        visibility: open ? 'visible' : 'hidden',
+        pointerEvents: open ? 'auto' : 'none',
+        transform: open ? 'translateY(0)' : 'translateY(-8px)',
+      }}
+      aria-hidden={!open}
+    >
+      <div className="container-shell h-full flex flex-col justify-between pt-28 pb-10">
+        <nav className="flex flex-col" aria-label="Mobile navigation">
+          {NAV_LINKS.map((link, i) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => { e.preventDefault(); goTo(link.href) }}
+              className="group flex items-baseline gap-5 py-5 border-b border-[#222] text-paper"
             >
-              <span>Get a Quote</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </button>
-            <p className="mt-8 text-[12px] tracking-[0.08em] text-[#888] uppercase">
-              Creative Digital Production Agency
-            </p>
-          </div>
+              <span className="text-[11px] font-medium tracking-[0.2em] text-accent w-6">
+                0{i + 1}
+              </span>
+              <span
+                className="font-display font-bold uppercase tracking-[-0.01em] text-[clamp(28px,7vw,48px)] leading-none transition-colors duration-300 group-hover:text-accent"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                {link.label}
+              </span>
+            </a>
+          ))}
+        </nav>
+        <div className="pt-8">
+          <button
+            onClick={handleQuote}
+            className="w-full inline-flex items-center justify-center gap-3 text-[13px] font-bold tracking-[0.16em] uppercase text-ink bg-accent px-6 py-5 border border-accent transition-all duration-300 hover:bg-transparent hover:text-accent"
+          >
+            <span>Get a Quote</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+          <p className="mt-8 text-[12px] tracking-[0.08em] text-[#888] uppercase">
+            Creative Digital Production Agency
+          </p>
         </div>
       </div>
-    </header>
+    </div>
+    </>
   )
 }
 
