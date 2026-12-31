@@ -22,9 +22,10 @@ export default function Hero() {
         { y: 24, autoAlpha: 0, duration: 0.9 },
         '-=0.55'
       )
-      .from(
+      .fromTo(
         '[data-hero="cta"]',
-        { y: 20, autoAlpha: 0, duration: 0.8, stagger: 0.12 },
+        { y: 20, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.12, clearProps: 'transform' },
         '-=0.6'
       )
       .from(

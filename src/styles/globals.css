@@ -213,7 +213,9 @@ ul, ol {
   text-transform: uppercase;
   padding: 18px 32px;
   border: 1px solid var(--color-accent);
-  transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease, border-color 0.35s ease;
+  /* NOTE: no `transform` here — GSAP animates this button's transform, and a CSS
+     transition on transform makes GSAP read a stale value and leave it offset. */
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
   position: relative;
   white-space: nowrap;
 }
